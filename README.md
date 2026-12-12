@@ -2,22 +2,11 @@
 
 Vietnam market dashboard for SJC gold, the black-market USD/VND rate, Bitcoin, the VN30 index, land prices and gasoline. Python collectors write a single `data.json`; a static Firebase site renders it and a GitHub Actions job refreshes the file every 30 minutes. A Rich terminal dashboard remains for local use.
 
-```mermaid
-flowchart LR
-    SJC["DOJI XML API"] --> Repo
-    FX["chogia.vn"] --> Repo
-    BTC["CoinMarketCap<br/>CoinGecko history"] --> Repo
-    VN30["Vietstock<br/>VPS TradingView history"] --> Repo
-    Land["Land price sources"] --> Repo
-    Fuel["PVOIL and gasoline sources"] --> Repo
-    Repo["src/gold_dashboard/repositories"] --> Data["DashboardData"]
-    Data --> Gen["generate_data.py"]
-    Gen --> JSON["public/data.json"]
-    Actions["GitHub Actions cron<br/>every 30 minutes"] --> Gen
-    JSON --> FB["Firebase Hosting"]
-    Data --> Term["Rich terminal dashboard"]
-    Store[".cache/history.json"] <--> Repo
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg">
+  <img alt="Architecture diagram" src=".github/assets/architecture-light.svg">
+</picture>
 
 ## Data sources
 
